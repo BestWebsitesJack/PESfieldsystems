@@ -470,7 +470,7 @@ export default function App() {
         }}
       >
         <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-40">
+          <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex items-center">
               <img
@@ -520,9 +520,9 @@ export default function App() {
                 onMouseEnter={() => setHoveredNavItem('projects')}
                 onMouseLeave={() => setHoveredNavItem(null)}
                 className="text-white hover:text-[#BBDEFB] transition-colors duration-200 no-underline relative pb-1"
-                style={{ 
-                  fontSize: '13px', 
-                  letterSpacing: '0.08em',
+                style={{
+                  fontSize: '15px',
+                  letterSpacing: '0.06em',
                   textDecoration: 'none',
                   fontWeight: '600'
                 }}
@@ -641,6 +641,16 @@ export default function App() {
         style={{ background: '#FFFFFF' }}
       >
         <div className="flex flex-col items-center gap-6 pt-48 pb-12 overflow-y-auto h-full w-full">
+          <button
+            onClick={() => {
+              navigateTo('home');
+              setMobileMenuOpen(false);
+            }}
+            className="text-[#0D47A1] hover:text-[#1565C0] transition-colors duration-200 text-2xl"
+            style={{ letterSpacing: '0.06em', fontSize: '18px', fontWeight: '600' }}
+          >
+            HOME
+          </button>
           <button
             onClick={() => {
               setCurrentPage('services');
@@ -773,13 +783,13 @@ export default function App() {
               >
                 Services
               </button>
-              <a 
-                href="#projects"
+              <button
+                onClick={() => navigateTo('gallery')}
                 className="block text-[#0D47A1] hover:text-[#0D47A1] transition-colors duration-200"
                 style={{ fontSize: '13px' }}
               >
                 Projects
-              </a>
+              </button>
               <button
                 onClick={() => navigateTo('technology')}
                 className="block text-[#0D47A1] hover:text-[#0D47A1] transition-colors duration-200"
@@ -801,13 +811,13 @@ export default function App() {
               >
                 Partners
               </button>
-              <a 
-                href="#contact"
+              <button
+                onClick={() => navigateTo('contact')}
                 className="block text-[#0D47A1] hover:text-[#0D47A1] transition-colors duration-200"
                 style={{ fontSize: '13px' }}
               >
                 Contact
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1002,7 +1012,7 @@ export default function App() {
                     Football Fields
                   </h3>
                   <p className="text-[#2D3748]" style={{ fontSize: '15px', lineHeight: '1.6' }}>
-                    Regulation fields built for safety, performance, and long-term durability, while maintaining cControlled Heat Index °F and cleaner play.
+                    Regulation fields built for safety, performance, and long-term durability, while maintaining a Controlled Heat Index and cleaner play.
                   </p>
                 </motion.div>
 
@@ -2056,7 +2066,7 @@ export default function App() {
                   style={{
                     fontSize: '12px',
                     letterSpacing: '0.14em',
-                    color: 'rgba(255, 255, 255, 0.8)',
+                    color: '#1976D2',
                     fontWeight: '600'
                   }}
                 >
@@ -2599,7 +2609,7 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-               <FileDown className="w-20 h-40 mx-auto mb-8" />
+               <FileDown className="w-20 h-20 mx-auto mb-8" />
                 <h2 className="text-5xl md:text-6xl font-black mb-8 tracking-tight">
                   ARCHITECT SPECIFICATIONS
                 </h2>
@@ -2748,7 +2758,7 @@ export default function App() {
                       <input type="hidden" name="subject" value="New Project Inquiry - PES Field Systems Website" />
                     {/* Name Field */}
                     <div>
-                      <label className="text-white block mb-2" style={{ fontSize: '14px', fontWeight: '600' }}>
+                      <label className="text-[#1A202C] block mb-2" style={{ fontSize: '14px', fontWeight: '600' }}>
                         Name
                       </label>
                       <input 

@@ -6,32 +6,32 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#services</loc>
+    <loc>https://www.pesfieldsystems.com/services</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#technology</loc>
+    <loc>https://www.pesfieldsystems.com/technology</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#gallery</loc>
+    <loc>https://www.pesfieldsystems.com/projects</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#team</loc>
+    <loc>https://www.pesfieldsystems.com/team</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#partners</loc>
+    <loc>https://www.pesfieldsystems.com/partners</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://www.pesfieldsystems.com/#contact</loc>
+    <loc>https://www.pesfieldsystems.com/contact</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>
