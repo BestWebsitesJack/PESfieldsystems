@@ -167,6 +167,64 @@ export default function App() {
   }, []);
   const [triffonExpanded, setTriffonExpanded] = useState(false);
 
+  // Per-page meta tags for SEO
+  useEffect(() => {
+    const metaMap: Record<Page, { title: string; description: string; url: string }> = {
+      home: {
+        title: 'PES Field Systems | Synthetic Turf Installation & Sports Field Construction',
+        description: 'PES Field Systems builds safer synthetic turf fields for schools, municipalities, Miracle League organizations, and communities nationwide. U.S. patented rubber infill technology. Based in Cincinnati, Ohio.',
+        url: 'https://www.pesfieldsystems.com/',
+      },
+      services: {
+        title: 'Services | PES Field Systems — Synthetic Turf Installation',
+        description: 'PES Field Systems installs baseball fields, Miracle League adaptive fields, soccer, football, and multi-sport synthetic turf nationwide. Request a quote today.',
+        url: 'https://www.pesfieldsystems.com/services',
+      },
+      technology: {
+        title: 'Technology | PES Field Systems — Patented Turf Infill System',
+        description: 'Learn about the U.S. patented rubber infill placement technology behind PES Field Systems — delivering superior fall impact safety, cooler surfaces, and longer field life.',
+        url: 'https://www.pesfieldsystems.com/technology',
+      },
+      team: {
+        title: 'Team | PES Field Systems — Leadership',
+        description: 'Meet the PES Field Systems team: Eric Schmidt (CEO) and Triffon Callos (VP), bringing decades of experience in synthetic turf construction and community development.',
+        url: 'https://www.pesfieldsystems.com/team',
+      },
+      gallery: {
+        title: 'Projects | PES Field Systems — Completed Synthetic Turf Fields',
+        description: 'View completed synthetic turf field projects by PES Field Systems, including Miracle League fields in Montana, Michigan, and Florida, and baseball fields in Cincinnati, Ohio.',
+        url: 'https://www.pesfieldsystems.com/projects',
+      },
+      contact: {
+        title: 'Contact | PES Field Systems — Get a Quote',
+        description: 'Contact PES Field Systems for a quote on synthetic turf installation, Miracle League fields, or athletic field construction. Based in Cincinnati, OH. Serving clients nationwide.',
+        url: 'https://www.pesfieldsystems.com/contact',
+      },
+      partners: {
+        title: 'Partners | PES Field Systems — Become a Partner',
+        description: 'Partner with PES Field Systems as a subcontractor, supplier, or bidder on synthetic turf field construction projects nationwide.',
+        url: 'https://www.pesfieldsystems.com/partners',
+      },
+      'project-detail': {
+        title: 'Project | PES Field Systems — Synthetic Turf Field',
+        description: 'Completed synthetic turf field construction project by PES Field Systems. View photos, specifications, and details.',
+        url: 'https://www.pesfieldsystems.com/projects',
+      },
+    };
+    const meta = metaMap[currentPage] || metaMap.home;
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', meta.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', meta.description);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', meta.url);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', meta.url);
+  }, [currentPage]);
+
   // Scroll detection for nav background and parallax
   useEffect(() => {
     const handleScroll = () => {
@@ -1540,7 +1598,7 @@ export default function App() {
                 >
                   <img
                     src={client2Logo}
-                    alt="Client 2"
+                    alt="Mid-America Ballyard"
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
@@ -1551,7 +1609,7 @@ export default function App() {
                 >
                   <img
                     src={client3Logo}
-                    alt="Client 3"
+                    alt="Miracle League of NW Montana"
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
@@ -1562,7 +1620,7 @@ export default function App() {
                 >
                   <img
                     src={client4Logo}
-                    alt="Client 4"
+                    alt="Miracle League of Plymouth"
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
@@ -1573,7 +1631,7 @@ export default function App() {
                 >
                   <img
                     src={client5Logo}
-                    alt="Client 5"
+                    alt="Miracle League of Central Florida"
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
@@ -4054,7 +4112,7 @@ export default function App() {
                       <div className="md:col-span-2 bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-96">
                         <img
                           src={montanaImg1}
-                          alt="Miracle League NW Montana - Hero"
+                          alt="Miracle League of NW Montana adaptive synthetic turf field Kalispell Montana"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4062,7 +4120,7 @@ export default function App() {
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-96">
                         <img
                           src={montanaImg2}
-                          alt="Miracle League NW Montana - Image 2"
+                          alt="Miracle League NW Montana synthetic turf field construction Kalispell Montana"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4070,21 +4128,21 @@ export default function App() {
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-72">
                         <img
                           src={montanaImg3}
-                          alt="Miracle League NW Montana - Image 3"
+                          alt="Miracle League NW Montana adaptive field PES Field Systems installation"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-72">
                         <img
                           src={montanaImg4}
-                          alt="Miracle League NW Montana - Image 4"
+                          alt="Miracle League NW Montana all-abilities sports field synthetic turf"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-72">
                         <img
                           src={montanaImg5}
-                          alt="Miracle League NW Montana - Image 5"
+                          alt="Miracle League NW Montana field opening day Kalispell Montana"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4092,14 +4150,14 @@ export default function App() {
                       <div className="md:col-span-2 bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={montanaImg6}
-                          alt="Miracle League NW Montana - Image 6"
+                          alt="Miracle League NW Montana completed turf field aerial view"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={montanaImg7}
-                          alt="Miracle League NW Montana - Image 7"
+                          alt="Miracle League NW Montana PES Field Systems patented synthetic turf"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4109,28 +4167,28 @@ export default function App() {
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={plymouthImg1}
-                          alt="Miracle League Plymouth - After"
+                          alt="Miracle League of Plymouth Michigan adaptive synthetic turf field completed"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={plymouthImg2}
-                          alt="Miracle League Plymouth - Before"
+                          alt="Miracle League of Plymouth Michigan field before synthetic turf installation"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={plymouthImg3}
-                          alt="Miracle League Plymouth - Flag"
+                          alt="Miracle League of Plymouth Michigan field dedication ceremony"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={plymouthImg4}
-                          alt="Miracle League Plymouth - Team"
+                          alt="Miracle League of Plymouth Michigan PES Field Systems installation team"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4141,7 +4199,7 @@ export default function App() {
                       <div className="md:col-span-2 bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-96">
                         <img
                           src={floridaImg1}
-                          alt="Miracle League Central Florida - Hero"
+                          alt="Miracle League of Central Florida adaptive synthetic turf field Orlando Florida"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4149,14 +4207,14 @@ export default function App() {
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={floridaImg2}
-                          alt="Miracle League Central Florida - Image 2"
+                          alt="Miracle League Central Florida synthetic turf field construction Orlando"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={floridaImg3}
-                          alt="Miracle League Central Florida - Image 3"
+                          alt="Miracle League Central Florida all-abilities sports field PES Field Systems"
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -4164,14 +4222,14 @@ export default function App() {
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={floridaImg4}
-                          alt="Miracle League Central Florida - Before 1"
+                          alt="Miracle League Central Florida field before synthetic turf installation Orlando"
                           className="w-full h-full object-cover"
                         />
                       </div>
                       <div className="bg-[#E3F2FD] border border-[#BBDEFB] rounded-lg overflow-hidden h-80">
                         <img
                           src={floridaImg5}
-                          alt="Miracle League Central Florida - Before 2"
+                          alt="Miracle League Central Florida field before renovation PES Field Systems Florida"
                           className="w-full h-full object-cover"
                         />
                       </div>
